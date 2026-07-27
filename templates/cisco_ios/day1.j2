@@ -1,0 +1,14 @@
+{% import 'base/vendor_base.py.j2' as base %}
+{{ base.header_banner(hostname, platform) }}
+! Day-1 Interface Assignments
+{% for vlan in vlan_list %}
+{% if vlan.name == 'DATA' %}
+interface GigabitEthernet0/1
+ description Access Port Data VLAN {{ vlan.id }}
+ switchport mode access
+ switchport access vlan {{ vlan.id }}
+ spanning-tree portfast
+ no shutdown
+exit
+{% endif %}
+{% endfor %}

@@ -1,0 +1,28 @@
+{% import 'base/vendor_base.py.j2' as base %}
+{{ base.header_banner(hostname, platform) }}
+hostname {{ hostname }}
+ip domain-name {{ domain_name }}
+
+! Security Baseline
+crypto key generate rsa modulus 2048
+username {{ admin_user }} privilege 15 secret {{ admin_password }}
+line vty 0 15
+ login local
+ transport input ssh
+exit
+
+! VLAN Setup
+{% for vlan in vlan_list %}
+vlan {{ vlan.id }}
+ name {{ vlan.name }}
+{% endfor %}
+
+! Management Interface
+interface Vlan99
+ description Management Interface
+ ip address {{ management_ip }} {{ subnet_mask }}
+ no shutdown
+exit
+
+ip default-gateway {{ default_gateway }}
+service password-encryption

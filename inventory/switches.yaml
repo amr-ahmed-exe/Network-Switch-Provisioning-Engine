@@ -1,0 +1,30 @@
+switches:
+  - hostname: SW-ACCESS-01
+    platform: cisco_ios
+    management_ip: 192.168.10.50
+    subnet_mask: 255.255.255.0
+    default_gateway: 192.168.10.1
+    domain_name: company.local
+    credential_ref: core_switches_admin
+    vlan_list:
+      - id: 10
+        name: DATA
+      - id: 20
+        name: VOICE
+      - id: 99
+        name: MANAGEMENT
+
+  - hostname: SW-ACCESS-02
+    platform: cisco_ios
+    management_ip: 192.168.10.51
+    subnet_mask: 255.255.255.0
+    default_gateway: 192.168.10.1
+    domain_name: company.local
+    credential_ref: core_switches_admin
+    vlan_list:
+      - id: 10
+        name: DATA
+      - id: 30
+        name: GUEST
+      - id: 99
+        name: MANAGEMENT

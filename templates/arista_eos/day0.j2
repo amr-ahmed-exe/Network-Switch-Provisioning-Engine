@@ -1,0 +1,17 @@
+{% import 'base/vendor_base.py.j2' as base %}
+{{ base.header_banner(hostname, platform) }}
+hostname {{ hostname }}
+dns domain {{ domain_name }}
+
+username {{ admin_user }} privilege 15 secret {{ admin_password }}
+
+{% for vlan in vlan_list %}
+vlan {{ vlan.id }}
+   name {{ vlan.name }}
+{% endfor %}
+
+interface Management1
+   ip address {{ management_ip }}/24
+   no shutdown
+
+ip route 0.0.0.0/0 {{ default_gateway }}
